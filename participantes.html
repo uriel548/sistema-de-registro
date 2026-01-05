@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lista de registros</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+   <header>
+    <h1 class="titulo">SISTEMA DE EVENTOS</h1>
+    <p>Contamos con los mejores eventos enfocados en las diferentes 
+        tecnologias <br>Durante el mes de enero se encuentran diferentes eventos en los cuales
+        puedes participar como ponente 
+    </p>
+    <a href="index.html">inicio</a>
+    <a href="registro.html">registro</a>
+    <a href="participantes.html">participantes</a>
+   </header>
+
+    <h2>partcicipantes registrados</h2>
+     <p>puedes consultar las personas registradas 
+        en los diferentes eventos 
+    </p>
+
+    <section id="resumen-evento">
+    <h2>Detalles del Evento</h2>
+    <p>asistentes: <span id="total-asistentes">0</span>
+         | ponentes: <span
+        id="total-ponentes">0
+    </span></p>
+    </section>
+    <br>
+    <div id="asistentes" class="tab">
+        <h2>REGISTRO DE ASISTENTES</h2>
+        <table id="tabla-participantes" border="1">
+            <thead>
+                <tr>
+                    <th>NOMBRE</th>
+                    <th>APELLIDO</th>
+                    <th>GENERO</th>
+                    <th>EMAIL</th>
+                    <th>EMPRESA</th>
+                    <th>FECHA DE REGISTRO</th>
+                    <th>EVENTO SELECIONADO</th>
+                </tr>
+            </thead>
+            <tbody id="contenido-tabla"></tbody>
+        </table>
+    </div>
+
+    <div id="ponentes" class="tab">
+        <h2>REGISTRO DE PONENTES</h2>
+        <table>
+            <tr>
+                <th>NOMBRE</th>
+                <th>APELLIDO</th>
+                <th>EMAIL</th>
+                <th>BIOGRAFIA RESUMIDA</th>
+            </tr>
+        </table>
+
+    </div>
+
+    <footer>
+    <p>
+        Esta pagina esta en construccion por lo 
+        que podria presentar ciertos errores.
+    </p>
+    <br><br>
+    <div class="contacto">
+        <p>para cualquier duda escribenos al 
+            correo
+        </p>
+        <a href="fernandezurieluriel@outlook.com"
+        class="boton-correo">Enviar correo</a>
+
+    </div>
+
+   </footer>
+
+    <script>
+        const lista = JSON.parse(localStorage.getItem
+        ('participantes')) || [];
+        const cuerpoTabla = document.getElementById
+        ('contenido-tabla');
+        
+        lista.forEach(p => {
+            const fila = `
+               <tr>
+                <td>${p.nombre} </td>
+                <td>${p.apellido} </td>
+                <td>${p.genero} </td>
+                <td>${p.email} </td>
+                <td>${p.empresa} </td>
+                <td>${p.fecha} </td>
+                <td>${p.evento} </td>
+
+               </tr>`;
+            cuerpoTabla.innerHTML += fila;
+        });
+    
+        const numAsistentes = lista.filter
+        (p => p.rol === 'Asistente').legth;
+        const numPonentes = lista.filter
+        (p => p.rol === 'Ponente').legth;
+
+        document.getElementById('total-asistentes').innerText=numAsistentes;
+        document.getElementById('total-ponentes').innerText=numPonentes;
+
+
+    </script>
+
+</body>
+</html>

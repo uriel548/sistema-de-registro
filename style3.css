@@ -1,0 +1,53 @@
+body{
+    background-color: rgba(20, 126, 213, 0.175);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 20px 45px ;
+   font-size: 20px;
+   text-align: justify;
+
+}
+header {
+   border: 3px solid royalblue;
+   padding: 25px;
+    
+}
+.titulo {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color:navy;
+    
+    font-size: 40px;
+}
+a {
+    text-decoration: none;
+    font-size: 23px;
+    color:blue;
+}
+a:hover {
+    color: gray;
+}
+.tab{
+    background-color: white;
+
+}
+#tabla-participantes {
+    border: 3px solid green;
+
+}
+
+
+footer {
+    background-color: aliceblue;
+    padding: 5px 30px;
+    text-align: center;
+    text-shadow: #333;
+}
+.boton-correo {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: wheat !important;
+    text-decoration: none;
+    border-radius: 8px;
+    
+
+}

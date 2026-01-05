@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <header>
+        <h1 class="titulo">SISTEMA DE EVENTOS</h1>
+    <p>Contamos con los mejores eventos enfocados en las diferentes 
+        tecnologias <br>Durante el mes de enero se encuentran diferentes eventos en los cuales
+        puedes participar como ponente 
+    </p>
+    <a href="index.html">inicio</a>
+    <a href="registro.html">registro</a>
+    <a href="participantes.html">participantes</a>
+    </header>
+    <div class="contenedor-formulario">
+        <h2>FORMULARIO DE REGISTRO </h2>
+        <p>
+            Completa los siguientes campos con tu informacion personal 
+            <br>los datos con * son obligatorios 
+        </p>
+        <form>
+            <div class="grupo-campo">
+                <h3>Datos generales</h3>
+            <label for="evento-seleccionado">Evento selecionado: </label>
+            <select name="evento" id="evento-seleccionado">
+                <option value="">-- seleciona un evento--</option>
+                <option value="hogar-inteligente">Hogar inteligente</option>
+                <option value="drones-y-sus-funciones">Drones y sus funciones</option>
+                <option value="ia-vida-diaria">Ia en la vida diaria</option>
+                <option value="batalla-de-robots">Batalla de robots </option>
+                
+            </select>
+
+            </div>
+            
+           <div class="grupo-campo">
+            <label for="nombre">* Nombre: </label>
+            <input type="text" id="nombre" name="firstname" autofocus required>
+            <label for="apellido">* Apellido:</label>
+            <input type="text" id="apellido" name="lastname" required >
+           </div>
+            
+           <div class="grupo-campo">
+             <label for="genero">genero</label>
+             <select name="genero" id="genero">
+                <option value="">Selecione un genero</option>
+                <option> Hombre</option>
+                <option> Mujer</option>
+                <option> Otro</option>
+             </select>
+           </div>
+            
+           <div class="grupo-campo">
+             <label for="edad">* Edad (minimo 18 años)</label>
+             <input type="number" id="edad" name="edad" min="18" max="120"
+             placeholder="18+" required>
+           </div>
+            
+           <div class="grupo-campo">
+             <label for="email">* Correo electronico:</label>
+            <input type="email" name="email" id="email" required>
+           </div>
+            
+            <label for="phone">Telefono:</label>
+            <input type="tel" id="phone" name="telefono"
+            placeholder="5523189045" pattern="[0-9]{10}"
+            title="deben ser 10 numeros" required>
+            
+            <label for="ciudad">Ciudad:</label>
+            <input list="ciudad">
+            <datalist id="ciudad">
+                <option>CDMX</option>
+                <option>Monterrey</option>
+                <option>Guadalajara</option>
+                <option>Puebla</option>
+            </datalist>
+
+            <div class="grupo-campo">
+                <label for="empresa">EMPRESA / INSTITUCION: </label>
+                <input type="text" id="empresa" name="empresa">
+            </div>
+
+            <h3>SELECION DE ROL</h3>
+            <input type="radio" name="rol" value="Ponente" id="rol-ponente">
+            <label for="rol-ponente">Ponente</label>
+            <input type="radio" name="rol" value="Asistente" id="rol-asistente" checked>
+            <label for="rol-asistente0">Asistente</label>
+            
+
+            <div id="campos-participante"
+            class="bloque datos">
+            <h4>Datos para asistentes</h4>
+            <p>para participar en cualquier actividad 
+                se debe registrar al entrar al evento
+            </p>
+            <label for="experiencia">conocimientos previos:</label>
+            
+            <textarea id="experiencia" name="conocimientos_previos"
+            rows="5" cols="50" placeholder="cuentanos sobre tus conocimientos"
+            maxlength="300"></textarea>
+            </div>
+
+            <div id="campos-ponente"
+            class="bloque datos">
+            <h4>Datos ponente </h4>
+            <label for="bibliografia">Bibliografia profesional</label>
+        
+            <textarea id="bibliografia" name="bibiliografia_profesional"
+            rows="5" cols="50" placeholder="maximo 200 palabras"
+            maxlength="300"></textarea>
+            
+            <fieldset>
+            <legend>redes sociales</legend>
+            <label for="facebook">facebook</label>
+            <input type="url" id="facebook" name="facebook"
+            placeholder="facebook.com" >
+            
+            <label for="pagina">Pagina profecional</label>
+            <input type="url" id="pagina" name="pagina_profesinal"
+            placeholder=".com">
+            </fieldset>
+
+            </div>
+            <div class="botones-creados">
+                <button type="reset" class="boton-borrar">Borrar</button>
+                <button type="button" class="boton-registros">registros</button>
+                <button type="submit"class="boton-enviar" onclick="guardarParticipante()">
+                registrar</button>  
+
+            </div>
+            
+        </form>
+        
+
+    </div>
+<footer>
+    <p>
+        Esta pagina esta en construccion por lo 
+        que podria presentar ciertos errores.
+    </p>
+    <br><br>
+    <div class="contacto">
+        <p>para cualquier duda escribenos al 
+            correo
+        </p>
+        <a href="fernandezurieluriel@outlook.com"
+        class="boton-correo">Enviar correo</a>
+
+    </div>
+
+</footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const nombreEvento = urlParams.get('evento');
+
+        if (nombreEvento) { document.getElementById('evento-seleccionado')
+            .value = nombreEvento;
+        }
+
+        function guardarParticipante() {
+            const formulario = document.querySelector('form')
+            if (!formulario.checkValidity()) {
+                formulario.reportValidity();
+                return;
+            }
+            const rolElegido = document.querySelector('input[name="rol"]:checked')?.value;
+
+            const nuevoParticipante = {
+                nombre: document.getElementById('nombre').value,
+                apellido: document.getElementById('apellido'). value,
+                genero: document.getElementById('genero').value,
+                email: document.getElementById('email').value,
+                empresa: document.getElementById('empresa').value,
+                fecha: new Date().toLocaleTimeString(),
+                evento: document.getElementById('evento-seleccionado').value,
+                rol: rolElegido
+
+            };
+
+            let lista = JSON.parse(localStorage.getItem('participantes'))
+            || [];
+
+            lista.push(nuevoParticipante);
+            localStorage.setItem('participantes' , JSON.stringify(lista));
+
+            alert("Registro completado con exito");
+            window.location.href ="participantes.html";
+
+        }
+    </script>
+
+    
+</body>
+</html>

@@ -1,0 +1,140 @@
+body{
+    background-color: rgba(20, 126, 213, 0.175);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 20px 45px ;
+   font-size: 20px;
+   text-align: justify;
+
+}
+header {
+   border: 3px solid royalblue;
+   padding: 25px;
+    
+}
+.titulo {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: navy;
+    font-size: 40px;
+}
+a {
+    text-decoration: none;
+    font-size: 23px;
+    color:blue;
+}
+a:hover {
+    color: gray;
+}
+.contenedor-formulario {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgb(0,0,0,0.1);
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+.contenedor-formulario h2 {
+    color: #333;
+    border-bottom: 13px solid #007bff;
+    padding-bottom: 15px;
+    max-width: 600px;
+    margin: 0;
+
+}
+.grupo-campo {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-top: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+.botones-creados {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+
+    
+}
+.boton-enviar {
+    
+    background-color: blue;
+    color: aliceblue;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    
+}
+.boton-borrar {
+    background-color: rgba(248, 6, 6, 0.718);
+    color: aliceblue;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+   
+}
+.boton-registros {
+    background-color: gray;
+    color:black;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    
+}
+
+
+
+
+
+
+
+
+footer {
+    background-color: aliceblue;
+    padding: 5px 30px;
+    text-align: center;
+    text-shadow: #333;
+}
+.boton-correo {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: wheat !important;
+    text-decoration: none;
+    border-radius: 8px;
+    
+
+}
+
+@media(max-width:768px) {
+    .fila-campo {
+        flex-direction: column;
+        gap: 0;
+    }
+    .contenedor-formulario {
+        margin: 10px;
+        padding: 15px;
+    }
+}

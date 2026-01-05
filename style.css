@@ -1,0 +1,135 @@
+body{
+    background-color: rgba(20, 126, 213, 0.175);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 20px 45px ;
+   font-size: 20px;
+   text-align: justify;
+
+}
+header {
+   border: 3px solid royalblue;
+   padding: 25px;
+    
+}
+.titulo {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: navy;
+    font-size: 40px;
+}
+a {
+    text-decoration: none;
+    font-size: 23px;
+    color:blue;
+}
+a:hover {
+    color: gray;
+}
+.contenedor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+
+}
+.caja-evento {
+    background-color: white;
+    border: 2px solid black ;
+    border-radius: 15px;
+    padding: 20px;
+    
+}
+.tarjeta-hogar {
+    background-image: -webkit-linear-gradient(rgba(255, 255, 255, 0.85),
+     rgba(255, 255, 255,0.85)), url(img/hogar-inteligente.jpg);
+     background-position: center;
+     background-repeat: no-repeat;
+     background-size: cover;
+     color: #333;
+}
+.tarjeta-ia {
+    background-image: -webkit-linear-gradient(rgba(255, 255, 255, 0.85),
+     rgba(255, 255, 255,0.85)), url(img/ia.jpg);
+     background-position: center;
+     background-repeat: no-repeat;
+     background-size: cover;
+     color: #333;
+}
+.tarjeta-dron {
+    background-image: -webkit-linear-gradient(rgba(255, 255, 255, 0.85),
+     rgba(255, 255, 255,0.85)), url(img/drones.jpg);
+     background-position: center;
+     background-repeat: no-repeat;
+     background-size: cover;
+     color: #333;
+}
+.tarjeta-batalla {
+    background-image: -webkit-linear-gradient(rgba(255, 255, 255, 0.85),
+     rgba(255, 255, 255,0.85)), url(img/batle.jpg);
+     background-position: center;
+     background-repeat: no-repeat;
+     background-size: cover;
+     color: #333;
+}
+.boton-registro {
+    display: inline-block;
+    background-color: #007bff;
+    color: white !important;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+summary {
+    font-weight: bold;
+    cursor: pointer;
+    color: #007bff;
+    padding: 10px 0;
+    outline: none;
+    list-style: none;
+}
+summary ::before {
+    content: "+";
+}
+details[open] summary ::before {
+    content: "-";
+
+}
+footer {
+    background-color: aliceblue;
+    padding: 5px 30px;
+    text-align: center;
+    text-shadow: #333;
+}
+.boton-correo {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: wheat !important;
+    text-decoration: none;
+    border-radius: 8px;
+
+
+}
+
+
+
+
+
+
+@media (max-width: 768px){
+    .contenedor-grid {
+        grid-template-columns: 1fr;
+    }
+    .header-principal {
+        text-align: center;
+    }
+    .menu-navegacion {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+
