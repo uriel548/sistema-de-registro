@@ -7,9 +7,16 @@ body{
 
 }
 header {
-   border: 3px solid royalblue;
+   border: 3px solid black;
    padding: 25px;
     
+}
+.menu-navegacion {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20PX;
+    padding-right: 20PX;
+    background-color:white;
 }
 .titulo {
     font-family: Georgia, 'Times New Roman', Times, serif;
@@ -129,6 +136,14 @@ footer {
 }
 
 @media(max-width:768px) {
+    .header-principal {
+        text-align: center;
+    }
+    .menu-navegacion {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
     .fila-campo {
         flex-direction: column;
         gap: 0;

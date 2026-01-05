@@ -7,9 +7,16 @@ body{
 
 }
 header {
-   border: 3px solid royalblue;
+   border: 3px solid black;
    padding: 25px;
     
+}
+.menu-navegacion {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20PX;
+    padding-right: 20PX;
+    background-color:white;
 }
 .titulo {
     font-family: Georgia, 'Times New Roman', Times, serif;
@@ -31,10 +38,23 @@ a:hover {
 }
 #tabla-participantes {
     border: 3px solid green;
+    width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
 
 }
-
-
+#tabla-participantes td,
+#tabla-participantes th {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    font-size: 18px;
+    padding: 12px;
+    white-space: nowrap;
+}
+.contenedor-tabla {
+    width: 100%;
+    overflow-x: auto;
+}
 footer {
     background-color: aliceblue;
     padding: 5px 30px;
@@ -48,6 +68,15 @@ footer {
     color: wheat !important;
     text-decoration: none;
     border-radius: 8px;
+}
+@media (max-width:768px){
+    .header-principal {
+        text-align: center;
+    }
+    .menu-navegacion {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
     
-
 }

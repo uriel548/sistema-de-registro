@@ -7,9 +7,16 @@ body{
 
 }
 header {
-   border: 3px solid royalblue;
+   border: 3px solid BLACK;
    padding: 25px;
     
+}
+.menu-navegacion {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20PX;
+    padding-right: 20PX;
+    background-color:white;
 }
 .titulo {
     font-family: Georgia, 'Times New Roman', Times, serif;
@@ -111,10 +118,6 @@ footer {
 
 
 }
-
-
-
-
 
 
 @media (max-width: 768px){
