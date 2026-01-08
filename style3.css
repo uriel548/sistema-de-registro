@@ -36,7 +36,7 @@ a:hover {
     background-color: white;
 
 }
-#tabla-participantes {
+#tabla-generales {
     border: 3px solid green;
     width: 100%;
     table-layout: auto;
@@ -44,7 +44,9 @@ a:hover {
 
 }
 #tabla-participantes td,
-#tabla-participantes th {
+#tabla-participantes th,
+#tabla-ponentes td,
+#tabla-ponentes th {
     word-wrap: break-word;
     overflow-wrap: break-word;
     font-size: 18px;

@@ -36,7 +36,7 @@
     <div id="asistentes" class="tab">
         <h2>REGISTRO DE ASISTENTES</h2>
         <div class="contenedor-tabla">
-            <table id="tabla-participantes" border="1">
+            <table id="tabla-generales" border="1">
             <thead>
                 <tr>
                     <th>NOMBRE</th>
@@ -55,17 +55,26 @@
 
     <div id="ponentes" class="tab">
         <h2>REGISTRO DE PONENTES</h2>
-        <table>
-            <tr>
-                <th>NOMBRE</th>
-                <th>APELLIDO</th>
-                <th>EMAIL</th>
-                <th>BIOGRAFIA RESUMIDA</th>
-            </tr>
-        </table>
+        <div class="contenedor-tabla">
+            <table id="tabla-generales" border="1">
+            <thead>
+                <tr>
+                    <th>NOMBRE</th>
+                    <th>APELLIDO</th>
+                    <th>GENERO</th>
+                    <th>EMAIL</th>
+                    <th>EVENTO SELECIONADO</th>
+                    <th>fecha de registro</th>
+                    <th>BIOGRAFIA RESUMIDA</th>
+                </tr>
+
+            </thead>
+            <tbody id="contenedor-tabla-ponentes"></tbody>
+            </table>
+         
+        </div>
 
     </div>
-
     <footer>
     <p>
         Esta pagina esta en construccion por lo 
@@ -86,12 +95,21 @@
     <script>
         const lista = JSON.parse(localStorage.getItem
         ('participantes')) || [];
-        const cuerpoTabla = document.getElementById
+
+        const cuerpoAsistentes = document.getElementById
         ('contenido-tabla');
-        
+
+        const cuerpoPonentes = document.getElementById
+        ('contenedor-tabla-ponentes');
+
+        cuerpoAsistentes.innerHTML = '';
+        cuerpoPonentes.innerHTML = '';
+
+
         lista.forEach(p => {
-            const fila = `
-               <tr>
+            if (p.rol === 'Asistente' ){
+                const filaAsistente = `
+                <tr>
                 <td>${p.nombre} </td>
                 <td>${p.apellido} </td>
                 <td>${p.genero} </td>
@@ -101,13 +119,27 @@
                 <td>${p.evento} </td>
 
                </tr>`;
-            cuerpoTabla.innerHTML += fila;
-        });
+               cuerpoAsistentes.innerHTML += filaAsistente;
+            }else if (p.rol === 'Ponente'){
+               const filaPonente = `
+               <tr>
+                <td>${p.nombre} </td>
+                <td>${p.apellido} </td>
+                <td>${p.genero} </td>
+                <td>${p.email} </td>
+                <td>${p.evento} </td>
+                <td>${p.fecha} </td>
+                <td>${p.biografia} </td>
+               </tr>`;
+               cuerpoPonentes.innerHTML +=filaPonente;
+            }
+        });    
+        
     
         const numAsistentes = lista.filter
-        (p => p.rol === 'Asistente').legth;
+        (p => p.rol === 'Asistente').length;
         const numPonentes = lista.filter
-        (p => p.rol === 'Ponente').legth;
+        (p => p.rol === 'Ponente').length;
 
         document.getElementById('total-asistentes').innerText=numAsistentes;
         document.getElementById('total-ponentes').innerText=numPonentes;
